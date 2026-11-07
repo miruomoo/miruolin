@@ -6,7 +6,7 @@ const MESH_COLORS = ["#ffffff", "#a3a3a3", "#525252"];
 export function Projects() {
   return (
     <section id="projects" className="mx-auto w-full max-w-4xl scroll-mt-20 px-6 py-14 sm:py-20">
-      <h2 className="mb-8 text-base font-medium text-muted">
+      <h2 className="mb-8 type-label text-muted">
         Projects
       </h2>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -23,25 +23,25 @@ export function Projects() {
           >
             <div className="flex h-full flex-col gap-4 p-6 sm:p-7">
               <div className="flex flex-col gap-1">
-                <h3 className="font-serif text-2xl font-normal text-fg">
+                <h3 className="font-serif type-title text-fg">
                   {project.name}
                 </h3>
-                <p className="text-sm text-muted">{project.tagline}</p>
+                <p className="type-label text-muted">{project.tagline}</p>
               </div>
-              <p className="text-[0.95rem] leading-relaxed text-fg/80">
+              <p className="type-body leading-relaxed text-fg/80">
                 {project.description}
               </p>
-              <ul className="mt-auto flex flex-wrap gap-1.5 pt-2">
+              <ul className="mt-auto flex flex-wrap gap-y-1 pt-2">
                 {project.tech.map((t) => (
                   <li
                     key={t}
-                    className="rounded-full border border-border px-2.5 py-0.5 text-[0.72rem] font-medium text-muted"
+                    className="border-l border-border px-2 first:border-l-0 first:pl-0 type-caption text-muted"
                   >
                     {t}
                   </li>
                 ))}
               </ul>
-              <div className="flex gap-4 pt-2 text-[0.8rem] font-medium">
+              <div className="flex gap-4 pt-2 type-label">
                 {project.github && (
                   <a
                     href={project.github}

@@ -6,7 +6,7 @@ const BASE = process.env.NODE_ENV === "production" ? "/miruolin" : "";
 export function Experience() {
   return (
     <section id="experience" className="mx-auto w-full max-w-4xl scroll-mt-20 px-6 py-14 sm:py-20">
-      <h2 className="mb-8 text-base font-medium text-muted">
+      <h2 className="mb-8 type-label text-muted">
         Experience
       </h2>
       <ol className="flex flex-col divide-y divide-border">
@@ -26,7 +26,7 @@ export function Experience() {
                   />
                 )}
                 <div className="flex flex-col">
-                  <h3 className="font-serif text-2xl font-normal leading-8 text-fg">
+                  <h3 className="font-serif type-title leading-8 text-fg">
                     {entry.href ? (
                       <a
                         href={entry.href}
@@ -44,21 +44,21 @@ export function Experience() {
                       entry.company
                     )}
                   </h3>
-                  <p className="text-sm text-muted">{entry.role}</p>
+                  <p className="type-label text-muted">{entry.role}</p>
                 </div>
               </div>
-              <p className="whitespace-nowrap text-sm tabular-nums text-muted">
+              <p className="whitespace-nowrap type-label tabular-nums text-muted">
                 {entry.period}
               </p>
             </div>
-            <p className="mt-4 text-[0.95rem] leading-relaxed text-fg/80">
+            <p className="mt-4 type-body leading-relaxed text-fg/80">
               {entry.description}
             </p>
-            <ul className="mt-4 flex flex-wrap gap-1.5">
+            <ul className="mt-4 flex flex-wrap gap-y-1">
               {entry.tech.map((t) => (
                 <li
                   key={t}
-                  className="rounded-full border border-border px-2.5 py-0.5 text-[0.72rem] font-medium text-muted"
+                  className="border-l border-border px-2 first:border-l-0 first:pl-0 type-caption text-muted"
                 >
                   {t}
                 </li>

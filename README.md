@@ -43,6 +43,18 @@ public/images/   # Static images
 
 Content lives in [src/data/experience.ts](src/data/experience.ts) and [src/data/projects.ts](src/data/projects.ts) — edit those to update the site.
 
+## Typography
+
+Use the shared utilities in [src/app/globals.css](src/app/globals.css) for a consistent size hierarchy. Each font uses one weight: light (300) for Cormorant Garamond titles and regular (400) for Inter text.
+
+| Utility | Size | Weight | Use |
+| --- | --- | --- | --- |
+| `type-display` | 4–5rem (responsive) | 300 | Hero name |
+| `type-title` | 1.5rem | 300 | Entry titles and header monogram |
+| `type-body` | 1rem | 400 | Body copy |
+| `type-label` | 0.875rem | 400 | Section labels, metadata, navigation, and controls |
+| `type-caption` | 0.75rem | 400 | Technology lists, footer, tooltips, and notifications |
+
 ## License
 
 Source is provided for reference. Content and imagery © Miruo Lin.

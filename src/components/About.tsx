@@ -38,10 +38,10 @@ export function About() {
           />
         </div>
         <div className="min-w-0 flex-1">
-          <h2 className="mb-8 text-base font-medium text-muted">
+          <h2 className="mb-8 type-label text-muted">
             About
           </h2>
-          <div className="flex flex-col gap-4 text-base leading-relaxed text-fg/85 sm:text-md">
+          <div className="flex flex-col gap-4 type-body leading-relaxed text-fg/85">
             <p>
               I&rsquo;m a full-stack engineer who obsesses over how software feels to use. Most of my time goes into building products end-to-end: designing interactions, shipping code, and refining based on user feedback.
             </p>

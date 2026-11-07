@@ -52,13 +52,13 @@ export function Banner() {
         />
       </div>
       <div className="flex flex-col items-center text-center">
-        <p className="mb-8 text-base font-medium text-muted animate-fade-up [animation-delay:0ms]">
+        <p className="mb-8 type-label text-muted animate-fade-up [animation-delay:0ms]">
           Software Engineer
         </p>
 
         <h1
           aria-label="Miruo Lin"
-          className="flex flex-wrap items-baseline justify-center gap-x-4 font-serif text-[clamp(4rem,14vw,5rem)] font-light leading-[0.95] tracking-[-0.02em] text-fg"
+          className="flex flex-wrap items-baseline justify-center gap-x-4 font-serif type-display leading-[0.95] tracking-[-0.02em] text-fg"
         >
           {NAME_WORDS.map((word, i) => (
             <span
@@ -105,7 +105,7 @@ export function Banner() {
           type="button"
           onClick={handleCopy}
           aria-label="Copy email address"
-          className="group mt-10 inline-flex cursor-pointer items-center gap-2 text-[0.85rem] text-muted transition-colors hover:text-fg animate-fade-up"
+          className="group mt-10 inline-flex cursor-pointer items-center gap-2 type-label text-muted transition-colors hover:text-fg animate-fade-up"
           style={{ animationDelay: "560ms" }}
         >
           Email: 
@@ -121,7 +121,7 @@ export function Banner() {
         </span>
         <div
           aria-hidden="true"
-          className={`pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-border/60 bg-surface px-4 py-1.5 text-[0.75rem] font-medium text-fg shadow-md transition-[opacity,translate,scale] duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${
+          className={`pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-border/60 bg-surface px-4 py-1.5 type-caption text-fg shadow-md transition-[opacity,translate,scale] duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${
             copied ? "translate-y-0 scale-100 opacity-100" : "translate-y-2 scale-95 opacity-0"
           }`}
         >

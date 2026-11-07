@@ -43,6 +43,31 @@
   --font-serif: var(--font-cormorant);
 }
 
+@utility type-display {
+  font-size: clamp(4rem, 14vw, 5rem);
+  font-weight: 300;
+}
+
+@utility type-title {
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+@utility type-body {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+@utility type-label {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+@utility type-caption {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -51,6 +76,8 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
   font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
