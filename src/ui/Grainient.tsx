@@ -165,15 +165,17 @@ const Grainient: React.FC<GrainientProps> = ({
     const container = containerRef.current;
     if (!container) return;
 
+    const canvas = document.createElement('canvas');
+    const attributes = { alpha: true, antialias: false, premultipliedAlpha: false };
+    if (!canvas.getContext('webgl2', attributes) && !canvas.getContext('webgl', attributes)) return;
+
     const renderer = new Renderer({
-      webgl: 2,
-      alpha: true,
-      antialias: false,
+      canvas,
+      ...attributes,
       dpr: Math.min(window.devicePixelRatio || 1, 2)
     });
 
     const gl = renderer.gl;
-    const canvas = gl.canvas as HTMLCanvasElement;
     canvas.style.width = '100%';
     canvas.style.height = '100%';
     canvas.style.display = 'block';

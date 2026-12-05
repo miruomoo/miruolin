@@ -4,17 +4,38 @@ export interface Project {
   description: string;
   tech: string[];
   github?: string;
+  closedSource?: boolean;
   live?: string;
+  demo?: {
+    src: string;
+    poster: string;
+    width: number;
+    height: number;
+  };
 }
 
 export const projects: Project[] = [
+  {
+    name: "condobase",
+    tagline: "Condo data and review platform for renters",
+    description:
+      "Searchable condo profiles for downtown Toronto, side-by-side comparisons of rents and ratings, and a review submission flow for renters.",
+    tech: ["Next.js", "TypeScript", "Supabase"],
+    live: "https://condobase.vercel.app",
+    demo: {
+      src: "/videos/condobase-demo.mp4",
+      poster: "/videos/condobase-demo.webp",
+      width: 1152,
+      height: 618,
+    },
+  },
   {
     name: "RBC TechPulse",
     tagline: "Capstone project commissioned by RBC",
     description:
       "A GenAI tool for researching technology trends, aggregating insights from various sources and providing actionable recommendations.",
     tech: ["TypeScript", "React", "Python", "OpenAI API"],
-    // github: "https://github.com/miruomoo",
+    closedSource: true,
   },
   {
     name: "Course Outline Manager",

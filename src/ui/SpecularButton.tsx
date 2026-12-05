@@ -143,8 +143,12 @@ const SpecularButton = ({
     const fx = fxRef.current;
     if (!btn || !fx) return;
 
+    const canvas = document.createElement('canvas');
+    const attributes = { alpha: true, premultipliedAlpha: true, antialias: true };
+    if (!canvas.getContext('webgl2', attributes) && !canvas.getContext('webgl', attributes)) return;
+
     const dpr = window.devicePixelRatio || 1;
-    const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true, dpr });
+    const renderer = new Renderer({ canvas, ...attributes, dpr });
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     gl.enable(gl.BLEND);
