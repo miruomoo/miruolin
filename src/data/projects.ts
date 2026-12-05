@@ -21,7 +21,7 @@ export const projects: Project[] = [
     description:
       "Searchable condo profiles for downtown Toronto, side-by-side comparisons of rents and ratings, and a review submission flow for renters.",
     tech: ["Next.js", "TypeScript", "Supabase"],
-    live: "https://condobase.vercel.app",
+    live: "https://condobase.fyi",
     demo: {
       src: "/videos/condobase-demo.mp4",
       poster: "/videos/condobase-demo.webp",
