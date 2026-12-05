@@ -10,7 +10,7 @@ interface ProjectDemoProps {
   height: number;
 }
 
-const VISIBLE_RATIO = 0.5;
+const PLAY_RATIO = 0.5;
 
 export function ProjectDemo({ projectName, src, poster, width, height }: ProjectDemoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -20,23 +20,17 @@ export function ProjectDemo({ projectName, src, poster, width, height }: Project
     if (!video) return;
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let wasVisible = false;
-    let resumeOnEnter = true;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      const isVisible = entry.intersectionRatio >= VISIBLE_RATIO;
-      if (isVisible === wasVisible) return;
-      wasVisible = isVisible;
-
-      if (!isVisible) {
-        resumeOnEnter = !video.paused;
-        video.pause();
-      } else if (resumeOnEnter && !motionPreference.matches) {
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      // Pausing only offscreen avoids toggling playback near the start threshold.
+      if (!entry.isIntersecting) {
+        if (!video.paused) video.pause();
+      } else if (entry.intersectionRatio >= PLAY_RATIO && video.paused && !motionPreference.matches) {
         void video.play().catch(() => {
           // Leave the video paused if the browser blocks autoplay.
         });
       }
-    }, { threshold: VISIBLE_RATIO });
+    }, { threshold: [0, PLAY_RATIO] });
 
     observer.observe(video);
     return () => observer.disconnect();
