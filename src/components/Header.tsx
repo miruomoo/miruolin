@@ -29,7 +29,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-6">
         <a
           href="#top"
-          className="font-serif type-title leading-none tracking-tight text-fg transition-opacity hover:opacity-70"
+          className="inline-flex h-11 min-w-11 items-center font-serif type-title leading-none tracking-tight text-fg transition-opacity hover:opacity-70"
           aria-label="Miruo Lin — home"
         >
           ML
@@ -72,7 +72,7 @@ function ThemeToggle() {
         type="button"
         onClick={() => setTheme(next)}
         aria-label={`Switch to ${NEXT_LABEL[next]} mode`}
-        className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-fg/15 text-fg/70 transition-colors hover:border-fg/35 hover:text-fg"
+        className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-fg/70 transition-colors hover:text-fg"
       >
         <span className="sr-only">Toggle theme</span>
         {mounted ? (

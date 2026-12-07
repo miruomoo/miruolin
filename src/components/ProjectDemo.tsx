@@ -11,6 +11,7 @@ interface ProjectDemoProps {
 }
 
 const PLAY_RATIO = 0.5;
+const OFFSCREEN_PAUSE_DELAY_MS = 300;
 
 export function ProjectDemo({ projectName, src, poster, width, height }: ProjectDemoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -20,11 +21,17 @@ export function ProjectDemo({ projectName, src, poster, width, height }: Project
     if (!video) return;
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let pauseTimer: number | undefined;
+
     const observer = new IntersectionObserver((entries) => {
       const entry = entries[entries.length - 1];
-      // Pausing only offscreen avoids toggling playback near the start threshold.
+      window.clearTimeout(pauseTimer);
+
       if (!entry.isIntersecting) {
-        if (!video.paused) video.pause();
+        // Briefly leaving the viewport should not cancel pending playback.
+        if (!video.paused) {
+          pauseTimer = window.setTimeout(() => video.pause(), OFFSCREEN_PAUSE_DELAY_MS);
+        }
       } else if (entry.intersectionRatio >= PLAY_RATIO && video.paused && !motionPreference.matches) {
         void video.play().catch(() => {
           // Leave the video paused if the browser blocks autoplay.
@@ -33,7 +40,10 @@ export function ProjectDemo({ projectName, src, poster, width, height }: Project
     }, { threshold: [0, PLAY_RATIO] });
 
     observer.observe(video);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(pauseTimer);
+    };
   }, [src]);
 
   return (
