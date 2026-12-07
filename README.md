@@ -34,7 +34,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ```
 src/
   app/           # Next.js App Router entry (layout, page, globals)
-  components/    # Page sections (Header, Banner, About, Experience, Projects, Footer)
+  components/    # Page sections (Header, Banner, Experience, Projects, Footer)
   data/          # Content for experience and projects
   lib/           # ThemeProvider
   ui/            # Reusable UI primitives (BorderGlow, Grainient, SpecularButton, Stack)
@@ -49,7 +49,7 @@ Use the shared utilities in [src/app/globals.css](src/app/globals.css) for a con
 
 | Utility | Size | Weight | Use |
 | --- | --- | --- | --- |
-| `type-display` | 4–5rem (responsive) | 300 | Hero name |
+| `type-display` | 2.5–3.5rem (responsive) | 300 | Hero name |
 | `type-title` | 1.5rem | 300 | Entry titles and header monogram |
 | `type-body` | 1rem | 400 | Body copy |
 | `type-label` | 0.875rem | 400 | Section labels, metadata, navigation, and controls |

@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 
 const NAV_LINKS = [
-  { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
 ];
@@ -21,10 +20,10 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-[background-color,border-color,backdrop-filter] duration-300 ${
+      className={`fixed top-0 z-50 w-full transition-[background-color,backdrop-filter] duration-300 ${
         scrolled
-          ? "border-b border-border/80 bg-bg/70 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
+          ? "bg-bg/70 backdrop-blur-xl"
+          : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-6">
@@ -35,13 +34,13 @@ export function Header() {
         >
           ML
         </a>
-        <nav className="flex items-center gap-1 sm:gap-2">
-          <ul className="hidden items-center gap-1 sm:flex">
+        <nav aria-label="Main navigation" className="flex items-center gap-1 sm:gap-2">
+          <ul className="flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="rounded-full px-3 py-1.5 type-label text-muted transition-colors hover:text-fg"
+                  className="inline-flex min-h-11 items-center rounded-full px-2 type-label text-fg/70 transition-colors hover:text-fg sm:px-3"
                 >
                   {link.label}
                 </a>
@@ -73,7 +72,7 @@ function ThemeToggle() {
         type="button"
         onClick={() => setTheme(next)}
         aria-label={`Switch to ${NEXT_LABEL[next]} mode`}
-        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border/60 text-muted transition-colors hover:border-border hover:text-fg"
+        className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-fg/15 text-fg/70 transition-colors hover:border-fg/35 hover:text-fg"
       >
         <span className="sr-only">Toggle theme</span>
         {mounted ? (

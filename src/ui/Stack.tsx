@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useTransform, type PanInfo } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type KeyboardEvent } from "react";
 
 interface CardRotateProps {
   children: React.ReactNode;
@@ -59,6 +59,7 @@ interface StackProps {
   pauseOnHover?: boolean;
   mobileClickOnly?: boolean;
   mobileBreakpoint?: number;
+  cycleLabel?: string;
 }
 
 export default function Stack({
@@ -72,6 +73,7 @@ export default function Stack({
   pauseOnHover = false,
   mobileClickOnly = false,
   mobileBreakpoint = 768,
+  cycleLabel = "Show next card",
 }: StackProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
@@ -109,6 +111,15 @@ export default function Stack({
     });
   };
 
+  const canCycle = shouldEnableClick && stack.length > 1;
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.target !== event.currentTarget) return;
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    sendToBack(stack[stack.length - 1].id);
+  }
+
   useEffect(() => {
     if (autoplay && stack.length > 1 && !isPaused) {
       const interval = setInterval(() => {
@@ -122,8 +133,12 @@ export default function Stack({
 
   return (
     <div
-      className="relative w-full h-full"
+      className="relative h-full w-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"
       style={{ perspective: 600 }}
+      role={canCycle ? "button" : undefined}
+      tabIndex={canCycle ? 0 : undefined}
+      aria-label={canCycle ? cycleLabel : undefined}
+      onKeyDown={canCycle ? handleKeyDown : undefined}
       onMouseEnter={() => pauseOnHover && setIsPaused(true)}
       onMouseLeave={() => pauseOnHover && setIsPaused(false)}
     >
