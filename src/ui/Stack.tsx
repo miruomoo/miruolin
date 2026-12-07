@@ -8,16 +8,20 @@ interface CardRotateProps {
   onSendToBack: () => void;
   sensitivity: number;
   disableDrag?: boolean;
+  dragAxis?: "x" | "y";
 }
 
-function CardRotate({ children, onSendToBack, sensitivity, disableDrag = false }: CardRotateProps) {
+function CardRotate({ children, onSendToBack, sensitivity, disableDrag = false, dragAxis }: CardRotateProps) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotateX = useTransform(y, [-100, 100], [60, -60]);
   const rotateY = useTransform(x, [-100, 100], [-60, 60]);
 
   function handleDragEnd(_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) {
-    if (Math.abs(info.offset.x) > sensitivity || Math.abs(info.offset.y) > sensitivity) {
+    const distance = dragAxis
+      ? Math.abs(info.offset[dragAxis])
+      : Math.max(Math.abs(info.offset.x), Math.abs(info.offset.y));
+    if (distance > sensitivity) {
       onSendToBack();
     } else {
       x.set(0);
@@ -37,7 +41,7 @@ function CardRotate({ children, onSendToBack, sensitivity, disableDrag = false }
     <motion.div
       className="absolute inset-0 cursor-grab"
       style={{ x, y, rotateX, rotateY }}
-      drag
+      drag={dragAxis ?? true}
       dragConstraints={{ top: 0, right: 0, bottom: 0, left: 0 }}
       dragElastic={0.6}
       whileTap={{ cursor: "grabbing" }}
@@ -58,6 +62,7 @@ interface StackProps {
   autoplayDelay?: number;
   pauseOnHover?: boolean;
   mobileClickOnly?: boolean;
+  mobileDrag?: { axis: "x" | "y"; sensitivity: number };
   mobileBreakpoint?: number;
   cycleLabel?: string;
 }
@@ -72,6 +77,7 @@ export default function Stack({
   autoplayDelay = 3000,
   pauseOnHover = false,
   mobileClickOnly = false,
+  mobileDrag,
   mobileBreakpoint = 768,
   cycleLabel = "Show next card",
 }: StackProps) {
@@ -90,6 +96,7 @@ export default function Stack({
 
   const shouldDisableDrag = mobileClickOnly && isMobile;
   const shouldEnableClick = sendToBackOnClick || shouldDisableDrag;
+  const dragOptions = isMobile ? mobileDrag : undefined;
 
   const [stack, setStack] = useState<{ id: number; content: React.ReactNode }[]>(() =>
     cards.map((content, index) => ({ id: index + 1, content })),
@@ -148,8 +155,9 @@ export default function Stack({
           <CardRotate
             key={card.id}
             onSendToBack={() => sendToBack(card.id)}
-            sensitivity={sensitivity}
+            sensitivity={dragOptions?.sensitivity ?? sensitivity}
             disableDrag={shouldDisableDrag}
+            dragAxis={dragOptions?.axis}
           >
             <motion.div
               className="rounded-2xl overflow-hidden w-full h-full"
