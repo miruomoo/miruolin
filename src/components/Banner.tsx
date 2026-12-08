@@ -60,7 +60,7 @@ export function Banner() {
             id="about"
             className="col-start-1 row-start-2 max-w-prose scroll-mt-24 animate-fade-up type-body leading-relaxed text-fg/85 [--fade-up-delay:120ms] sm:self-start"
           >
-            Talk to me about video games, music production, JDM cars, or Denis Villeneuve movies :)
+            I'm interested in crafting beautiful experiences for users, and building tech to make life easier :)
           </p>
           <div className="col-start-2 row-start-2 mr-3 size-20 animate-fade-up [--fade-up-delay:220ms] min-[375px]:size-24 sm:row-span-2 sm:row-start-1 sm:mr-7 sm:size-40 md:size-48">
             <MotionConfig reducedMotion="user">
@@ -68,7 +68,6 @@ export function Banner() {
                 cards={PHOTOS}
                 sensitivity={150}
                 sendToBackOnClick
-                mobileDrag={{ axis: "x", sensitivity: 48 }}
                 cycleLabel="Show next photo"
               />
             </MotionConfig>

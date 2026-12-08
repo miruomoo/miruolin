@@ -82,7 +82,7 @@ function ThemeToggle() {
       </button>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded border border-border/60 bg-surface px-2 py-0.5 type-caption text-muted opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+        className="pointer-events-none absolute left-1/2 top-full -translate-x-1/2 whitespace-nowrap rounded border border-border/60 bg-surface px-2 py-0.5 type-caption text-muted opacity-0 transition-opacity duration-150 group-hover:opacity-100"
       >
         {NEXT_LABEL[next]}
       </span>
