@@ -29,10 +29,9 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-6">
         <a
           href="#top"
-          className="inline-flex h-11 min-w-11 items-center font-serif type-title leading-none tracking-tight text-fg transition-opacity hover:opacity-70"
-          aria-label="Miruo Lin — home"
+          className="inline-flex min-h-11 items-center type-label text-fg/70 transition-colors hover:text-fg"
         >
-          ML
+          Miruo Lin
         </a>
         <nav aria-label="Main navigation" className="flex items-center gap-1 sm:gap-2">
           <ul className="flex items-center gap-1">
@@ -67,26 +66,18 @@ function ThemeToggle() {
   const next = CYCLE[current];
 
   return (
-    <div className="group relative">
-      <button
-        type="button"
-        onClick={() => setTheme(next)}
-        aria-label={`Switch to ${NEXT_LABEL[next]} mode`}
-        className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-fg/70 transition-colors hover:text-fg"
-      >
-        <span className="sr-only">Toggle theme</span>
-        {mounted ? (
-          next === "system" ? <SystemIcon /> :
-          next === "dark" ? <MoonIcon /> : <SunIcon />
-        ) : <span className="h-4 w-4" />}
-      </button>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-full -translate-x-1/2 whitespace-nowrap rounded border border-border/60 bg-surface px-2 py-0.5 type-caption text-muted opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-      >
-        {NEXT_LABEL[next]}
-      </span>
-    </div>
+    <button
+      type="button"
+      onClick={() => setTheme(next)}
+      aria-label={`Switch to ${NEXT_LABEL[next]} mode`}
+      className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-fg/70 transition-colors hover:text-fg"
+    >
+      <span className="sr-only">Toggle theme</span>
+      {mounted ? (
+        current === "system" ? <SystemIcon /> :
+        current === "dark" ? <MoonIcon /> : <SunIcon />
+      ) : <span className="h-4 w-4" />}
+    </button>
   );
 }
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/lib/ThemeProvider";
 import { PageLoader } from "@/components/PageLoader";
+import { Cursor } from "@/components/Cursor";
 import "./globals.css";
 
 const inter = localFont({
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-bg text-fg">
         <PageLoader />
         <ThemeProvider>{children}</ThemeProvider>
+        <Cursor />
       </body>
     </html>
   );

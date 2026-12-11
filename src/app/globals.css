@@ -15,6 +15,8 @@
   --mesh-1: #525252;
   --mesh-2: #a3a3a3;
   --mesh-3: #737373;
+  --highlight: #385fbd;
+  --highlight-fg: #ffffff;
 }
 
 .dark {
@@ -30,6 +32,8 @@
   --mesh-1: #1db57a;
   --mesh-2: #38bdf8;
   --mesh-3: #c084fc;
+  --highlight: #ffffff;
+  --highlight-fg: #000000;
 }
 
 @theme inline {
@@ -39,6 +43,7 @@
   --color-surface: var(--surface);
   --color-border: var(--border);
   --color-accent: var(--accent);
+  --color-highlight: var(--highlight);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-cormorant);
 }
@@ -84,13 +89,14 @@ body {
 }
 
 ::selection {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--highlight);
+  color: var(--highlight-fg);
 }
 
-.dark ::selection {
-  background: #ffffff;
-  color: #000000;
+/* Set by the Cursor component only while the custom cursor is active. */
+.custom-cursor,
+.custom-cursor * {
+  cursor: none !important;
 }
 
 @keyframes fade-up {
