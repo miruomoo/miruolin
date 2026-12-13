@@ -27,7 +27,7 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article
-      className={`min-w-0 overflow-hidden rounded-2xl border border-border bg-bg ${demo ? "col-span-full" : ""}`}
+      className={`isolate min-w-0 overflow-hidden rounded-2xl border border-border bg-bg ${demo ? "col-span-full" : ""}`}
     >
       {demo && (
         <div className="border-b border-border">

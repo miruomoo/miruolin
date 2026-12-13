@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface ProjectDemoProps {
   projectName: string;
@@ -15,6 +15,8 @@ const OFFSCREEN_PAUSE_DELAY_MS = 300;
 
 export function ProjectDemo({ projectName, src, poster, width, height }: ProjectDemoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [readySrc, setReadySrc] = useState<string | null>(null);
+  const isReady = readySrc === src;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -22,6 +24,41 @@ export function ProjectDemo({ projectName, src, poster, width, height }: Project
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let pauseTimer: number | undefined;
+    let frameCallbackId: number | undefined;
+    let cancelled = false;
+
+    function markReady() {
+      if (cancelled || !video) return;
+      video.removeEventListener("timeupdate", onTimeUpdate);
+      setReadySrc(src);
+    }
+
+    function onTimeUpdate() {
+      if (video && video.currentTime > 0 && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        markReady();
+      }
+    }
+
+    function scheduleFrameCheck() {
+      if (!video) return;
+      frameCallbackId = video.requestVideoFrameCallback((_now, metadata) => {
+        if (cancelled) return;
+        if (
+          video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
+          (metadata.presentedFrames >= 2 || metadata.mediaTime > 0)
+        ) {
+          markReady();
+        } else {
+          scheduleFrameCheck();
+        }
+      });
+    }
+
+    if (typeof video.requestVideoFrameCallback === "function") {
+      scheduleFrameCheck();
+    } else {
+      video.addEventListener("timeupdate", onTimeUpdate);
+    }
 
     const observer = new IntersectionObserver((entries) => {
       const entry = entries[entries.length - 1];
@@ -41,26 +78,52 @@ export function ProjectDemo({ projectName, src, poster, width, height }: Project
 
     observer.observe(video);
     return () => {
+      cancelled = true;
       observer.disconnect();
       window.clearTimeout(pauseTimer);
+      if (frameCallbackId !== undefined && typeof video.cancelVideoFrameCallback === "function") {
+        video.cancelVideoFrameCallback(frameCallbackId);
+      }
+      video.removeEventListener("timeupdate", onTimeUpdate);
     };
   }, [src]);
 
   return (
-    <video
-      ref={videoRef}
-      aria-label={`${projectName} demo`}
-      className="block h-auto w-full bg-surface"
-      src={src}
-      poster={poster}
-      width={width}
-      height={height}
-      preload="none"
-      muted
-      loop
-      playsInline
+    <div
+      className="relative w-full overflow-hidden bg-surface"
+      style={{
+        aspectRatio: `${width} / ${height}`,
+        backgroundImage: `url("${poster}")`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
     >
-      <a href={src}>Open the {projectName} demo video</a>
-    </video>
+      <video
+        ref={videoRef}
+        aria-label={`${projectName} demo`}
+        className="block h-full w-full transform-gpu object-cover"
+        src={src}
+        width={width}
+        height={height}
+        preload="metadata"
+        muted
+        loop
+        playsInline
+      >
+        <a href={src}>Open the {projectName} demo video</a>
+      </video>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={poster}
+        alt=""
+        aria-hidden="true"
+        width={width}
+        height={height}
+        draggable={false}
+        className={`pointer-events-none absolute inset-0 z-10 h-full w-full object-cover transition-opacity duration-150 ease-out motion-reduce:transition-none ${
+          isReady ? "opacity-0" : "opacity-100"
+        }`}
+      />
+    </div>
   );
 }
