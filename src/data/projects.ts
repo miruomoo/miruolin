@@ -17,9 +17,9 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: "condobase",
-    tagline: "Condo data and review platform for renters",
+    tagline: "Currently building",
     description:
-      "Searchable condo profiles for downtown Toronto, side-by-side comparisons of rents and ratings, and a review submission flow for renters.",
+      "Data platform for renters to leave honest reviews on Toronto condos, with metrics for rent pricing and quality. Working on aggregrating reviews from various data sources.",
     tech: ["Next.js", "TypeScript", "Supabase"],
     live: "https://condobase.fyi",
     demo: {
@@ -31,7 +31,7 @@ export const projects: Project[] = [
   },
   {
     name: "RBC TechPulse",
-    tagline: "Capstone project commissioned by RBC",
+    tagline: "Commisioned by RBC in 2024",
     description:
       "A GenAI tool for researching technology trends, aggregating insights from various sources and providing actionable recommendations.",
     tech: ["TypeScript", "React", "Python", "OpenAI API"],
@@ -39,7 +39,7 @@ export const projects: Project[] = [
   },
   {
     name: "Course Outline Manager",
-    tagline: "CRUD tool for Western's ECE department",
+    tagline: "Built for Western ECE in 2022 (Pre-LLM)",
     description:
       "Web application allowing professors and teaching assistants to edit and manage course outlines more easily.",
     tech: ["React", "JavaScript", "Node.js", "MongoDB"],
