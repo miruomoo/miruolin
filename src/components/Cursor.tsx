@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { motion, useSpring } from "framer-motion";
 
 // Only replace the native cursor for a real mouse, and leave it alone for reduced motion.
 const ENABLED_QUERY =
@@ -10,27 +10,19 @@ const ENABLED_QUERY =
 const DRAGGABLE = '[data-cursor="drag"], .cursor-grab, .cursor-grabbing, [draggable="true"]';
 const INTERACTIVE = 'a[href], button:not(:disabled), [role="button"], summary, label[for], select';
 
-const SQUARE_SIZE = 10;
-const SQUARE_RADIUS = 2;
-const INTERACTIVE_SIZE = 14;
-const INTERACTIVE_RADIUS = 3;
-const DRAG_SIZE = 16;
-const DRAG_RADIUS = DRAG_SIZE / 2;
-const LINE_WIDTH = 2;
-
-const SHAPE_SPRING = { visualDuration: 0.14, bounce: 0.1 };
-const OPACITY_SPRING = { visualDuration: 0.1, bounce: 0 };
-const PRESS_SPRING = { visualDuration: 0.15, bounce: 0.35 };
-
-type Mode = "square" | "interactive" | "drag" | "line";
-
 interface Shape {
-  mode: Mode;
   width: number;
   height: number;
   radius: number;
-  opacity: number;
 }
+
+const SQUARE: Shape = { width: 12, height: 12, radius: 2 };
+const INTERACTIVE_SHAPE: Shape = { width: 16, height: 16, radius: 3 };
+const DRAG_SHAPE: Shape = { width: 18, height: 18, radius: 9 };
+const LINE_WIDTH = 3;
+
+const SHAPE_SPRING = { visualDuration: 0.14, bounce: 0.1 };
+const PRESS_SPRING = { visualDuration: 0.15, bounce: 0.35 };
 
 function subscribe(onChange: () => void) {
   const query = window.matchMedia(ENABLED_QUERY);
@@ -45,7 +37,7 @@ function hasDirectText(el: Element): boolean {
   return false;
 }
 
-function textLineAt(x: number, y: number): DOMRect | null {
+function textLineAt(range: Range, x: number, y: number): DOMRect | null {
   const doc = document as Document & {
     caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node } | null;
   };
@@ -56,7 +48,6 @@ function textLineAt(x: number, y: number): DOMRect | null {
   if (!node || node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) return null;
 
   // The caret API snaps to the nearest text, so confirm the pointer is actually on a line of it.
-  const range = document.createRange();
   range.selectNodeContents(node);
   for (const rect of range.getClientRects()) {
     if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) return rect;
@@ -64,45 +55,20 @@ function textLineAt(x: number, y: number): DOMRect | null {
   return null;
 }
 
-function shapeAt(target: Element | null, x: number, y: number): Shape {
-  if (target?.closest(DRAGGABLE)) {
-    return {
-      mode: "drag",
-      width: DRAG_SIZE,
-      height: DRAG_SIZE,
-      radius: DRAG_RADIUS,
-      opacity: 1,
-    };
-  }
+function shapeAt(target: Element | null, range: Range, x: number, y: number): Shape {
+  if (target?.closest(DRAGGABLE)) return DRAG_SHAPE;
+  if (target?.closest(INTERACTIVE)) return INTERACTIVE_SHAPE;
 
-  if (target?.closest(INTERACTIVE)) {
-    return {
-      mode: "interactive",
-      width: INTERACTIVE_SIZE,
-      height: INTERACTIVE_SIZE,
-      radius: INTERACTIVE_RADIUS,
-      opacity: 1,
-    };
-  }
-
-  const line = target && hasDirectText(target) ? textLineAt(x, y) : null;
+  const line = target && hasDirectText(target) ? textLineAt(range, x, y) : null;
   if (line) {
     return {
-      mode: "line",
       width: LINE_WIDTH,
       height: line.height,
       radius: LINE_WIDTH / 2,
-      opacity: 1,
     };
   }
 
-  return {
-    mode: "square",
-    width: SQUARE_SIZE,
-    height: SQUARE_SIZE,
-    radius: SQUARE_RADIUS,
-    opacity: 1,
-  };
+  return SQUARE;
 }
 
 export function Cursor() {
@@ -112,43 +78,53 @@ export function Cursor() {
     () => false,
   );
 
-  const cx = useMotionValue(0);
-  const cy = useMotionValue(0);
-  const width = useSpring(SQUARE_SIZE, SHAPE_SPRING);
-  const height = useSpring(SQUARE_SIZE, SHAPE_SPRING);
-  const radius = useSpring(SQUARE_RADIUS, SHAPE_SPRING);
-  const opacity = useSpring(0, OPACITY_SPRING);
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const width = useSpring(SQUARE.width, SHAPE_SPRING);
+  const height = useSpring(SQUARE.height, SHAPE_SPRING);
+  const radius = useSpring(SQUARE.radius, SHAPE_SPRING);
   const scale = useSpring(1, PRESS_SPRING);
 
-  const x = useTransform(() => cx.get() - width.get() / 2);
-  const y = useTransform(() => cy.get() - height.get() / 2);
-
   useEffect(() => {
-    if (!enabled) return;
+    const element = cursorRef.current;
+    if (!enabled || !element) return;
 
+    const cursor = element;
     const root = document.documentElement;
-    root.classList.add("custom-cursor");
+    const range = document.createRange();
 
     let pointerX = 0;
     let pointerY = 0;
-    let visible = false;
-    let pendingJump = false;
+    let lastShape: Shape | null = null;
     let lastTarget: Element | null = null;
+    let needsHitTest = false;
     let rafId = 0;
 
-    function updateShape(target: Element | null, jump: boolean) {
-      const shape = shapeAt(target, pointerX, pointerY);
+    function updateCursor() {
+      rafId = 0;
+      if (needsHitTest) {
+        lastTarget = document.elementFromPoint(pointerX, pointerY);
+        needsHitTest = false;
+      }
 
-      if (jump) {
+      const shape = shapeAt(lastTarget, range, pointerX, pointerY);
+      cursor.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
+
+      if (!lastShape) {
         width.jump(shape.width);
         height.jump(shape.height);
         radius.jump(shape.radius);
+        cursor.style.visibility = "visible";
+        root.classList.add("custom-cursor");
       } else {
-        width.set(shape.width);
-        height.set(shape.height);
-        radius.set(shape.radius);
+        if (shape.width !== lastShape.width) width.set(shape.width);
+        if (shape.height !== lastShape.height) height.set(shape.height);
+        if (shape.radius !== lastShape.radius) radius.set(shape.radius);
       }
-      opacity.set(shape.opacity);
+      lastShape = shape;
+    }
+
+    function scheduleUpdate() {
+      if (rafId === 0) rafId = requestAnimationFrame(updateCursor);
     }
 
     function onPointerMove(event: PointerEvent) {
@@ -156,33 +132,13 @@ export function Cursor() {
       pointerX = event.clientX;
       pointerY = event.clientY;
       lastTarget = event.target instanceof Element ? event.target : null;
-
-      cx.set(pointerX);
-      cy.set(pointerY);
-
-      if (!visible) {
-        visible = true;
-        pendingJump = true;
-      }
-
-      if (rafId === 0) {
-        rafId = requestAnimationFrame(() => {
-          rafId = 0;
-          const jump = pendingJump;
-          pendingJump = false;
-          updateShape(lastTarget, jump);
-        });
-      }
+      scheduleUpdate();
     }
 
     function onScroll() {
-      if (!visible) return;
-      if (rafId !== 0) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      pendingJump = false;
-      updateShape(document.elementFromPoint(pointerX, pointerY), false);
+      if (!lastShape && rafId === 0) return;
+      needsHitTest = true;
+      scheduleUpdate();
     }
 
     function onPointerDown(event: PointerEvent) {
@@ -195,14 +151,15 @@ export function Cursor() {
     }
 
     function onLeave() {
-      visible = false;
-      pendingJump = false;
+      lastShape = null;
+      needsHitTest = false;
       if (rafId !== 0) {
         cancelAnimationFrame(rafId);
         rafId = 0;
       }
-      scale.set(1);
-      opacity.set(0);
+      scale.jump(1);
+      cursor.style.visibility = "hidden";
+      root.classList.remove("custom-cursor");
     }
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -214,8 +171,7 @@ export function Cursor() {
     root.addEventListener("mouseleave", onLeave);
 
     return () => {
-      if (rafId !== 0) cancelAnimationFrame(rafId);
-      root.classList.remove("custom-cursor");
+      onLeave();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
@@ -224,15 +180,20 @@ export function Cursor() {
       window.removeEventListener("blur", onLeave);
       root.removeEventListener("mouseleave", onLeave);
     };
-  }, [enabled, cx, cy, width, height, radius, opacity, scale]);
+  }, [enabled, width, height, radius, scale]);
 
   if (!enabled) return null;
 
   return (
-    <motion.div
+    <div
+      ref={cursorRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[2147483647] bg-highlight"
-      style={{ x, y, width, height, borderRadius: radius, opacity, scale }}
-    />
+      className="invisible pointer-events-none fixed left-0 top-0 z-[2147483647] will-change-transform"
+    >
+      <motion.div
+        className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 bg-cursor"
+        style={{ width, height, borderRadius: radius, scale }}
+      />
+    </div>
   );
 }

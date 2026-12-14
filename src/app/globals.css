@@ -43,7 +43,7 @@
   --color-surface: var(--surface);
   --color-border: var(--border);
   --color-accent: var(--accent);
-  --color-highlight: var(--highlight);
+  --color-cursor: #3b82f6;
   --font-sans: var(--font-inter);
   --font-serif: var(--font-cormorant);
 }
