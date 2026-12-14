@@ -32,6 +32,7 @@
   --mesh-1: #1db57a;
   --mesh-2: #38bdf8;
   --mesh-3: #c084fc;
+  --highlight-fg: #ffffff;
 }
 
 @theme inline {
@@ -47,8 +48,12 @@
 }
 
 @utility type-display {
+  font-family: var(--font-cormorant-display);
   font-size: clamp(2.5rem, 5vw, 3.5rem);
   font-weight: 300;
+  /* Compensate for half the ascent reduction to preserve the original baseline. */
+  position: relative;
+  top: 0.097em;
 }
 
 @utility type-title {

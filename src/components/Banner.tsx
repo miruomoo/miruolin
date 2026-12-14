@@ -52,7 +52,7 @@ export function Banner() {
       </div>
       <div className="mx-auto w-full max-w-4xl px-6 pt-24 sm:pt-30">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 pb-10 sm:gap-x-10 sm:pb-12 md:gap-x-16">
-          <h1 className="col-span-2 animate-fade-up text-balance font-serif type-display leading-tight tracking-tight text-muted sm:col-span-1 sm:self-end">
+          <h1 className="col-span-2 animate-fade-up text-balance type-display leading-[1.05] tracking-tight text-muted sm:col-span-1 sm:self-end">
             I&rsquo;m <span className="text-fg">Miruo Lin</span>, a{" "}
             <span className="text-fg">software engineer</span> who loves to design.
           </h1>

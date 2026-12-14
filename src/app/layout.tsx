@@ -19,6 +19,15 @@ const cormorant = localFont({
   display: "swap",
 });
 
+const cormorantDisplay = localFont({
+  src: "./fonts/CormorantGaramond-Variable.woff2",
+  variable: "--font-cormorant-display",
+  weight: "300 700",
+  display: "swap",
+  // Keep selection rectangles within the headline's 1.05 line height.
+  declarations: [{ prop: "ascent-override", value: "73%" }],
+});
+
 export const metadata: Metadata = {
   title: "Miruo Lin | Software Engineer",
   description:
@@ -30,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${cormorant.variable} h-full antialiased`}
+      className={`${inter.variable} ${cormorant.variable} ${cormorantDisplay.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-fg">
         <PageLoader />
