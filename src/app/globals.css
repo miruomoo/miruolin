@@ -15,8 +15,8 @@
   --mesh-1: #525252;
   --mesh-2: #a3a3a3;
   --mesh-3: #737373;
-  --highlight: #385fbd;
-  --highlight-fg: #ffffff;
+  --highlight: #3b82f6;
+  --highlight-fg: #000000;
 }
 
 .dark {
@@ -32,8 +32,6 @@
   --mesh-1: #1db57a;
   --mesh-2: #38bdf8;
   --mesh-3: #c084fc;
-  --highlight: #ffffff;
-  --highlight-fg: #000000;
 }
 
 @theme inline {
@@ -43,7 +41,7 @@
   --color-surface: var(--surface);
   --color-border: var(--border);
   --color-accent: var(--accent);
-  --color-cursor: #3b82f6;
+  --color-cursor: var(--highlight);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-cormorant);
 }
