@@ -20,7 +20,7 @@ const cormorant = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Miruo Lin — Full-Stack Software Engineer",
+  title: "Miruo Lin | Software Engineer",
   description:
     "Portfolio of Miruo Lin, a full-stack software engineer building thoughtful products.",
 };
